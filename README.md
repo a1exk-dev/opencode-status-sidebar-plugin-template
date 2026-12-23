@@ -37,7 +37,7 @@ On GitHub, select **Use this template** to make your repo. Clone your repo. Then
 3. In `src/tui.tsx`, change `example.prompts`, the id of your External Sidebar plugin, and `title`. Obey the [rules for ids](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#ids).
 4. Rename the folder `.opencode/plugins/prompts`.
 5. In `LICENSE`, change the name.
-6. Replace this README with a README for your users.
+6. Replace this README with a README for your users. State the versions of opencode and opencode-status-sidebar that they need. The author guide gives the [minimum version of opencode](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#requirements) and the [contract versions](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#contract-versions).
 
 ## 2. Install
 
