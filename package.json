@@ -1,0 +1,42 @@
+{
+  "name": "@example/opencode-prompts",
+  "version": "0.0.0",
+  "description": "An External Sidebar plugin that lists your prompts in the opencode 2 TUI.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "sidebar",
+    "tui"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/example/opencode-prompts.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./tui": "./dist/tui.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun build.ts",
+    "check": "bun run typecheck && bun run test && bun run build",
+    "test": "bun test",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@a1exk-dev/opencode-status-sidebar": "^1.0.0",
+    "@opencode/plugin": "^2.6.4",
+    "@opentui/core": "^0.9.13",
+    "@opentui/solid": "^0.9.13",
+    "@types/bun": "^1.4.2",
+    "solid-js": "^1.9.17",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "bun@1.4.4"
+}
