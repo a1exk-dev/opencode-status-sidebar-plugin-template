@@ -30,7 +30,7 @@ You need these items:
 
 ## 1. Rename
 
-On GitHub, select **Use this template** to make your repo, and clone it. Then change these items:
+On GitHub, select **Use this template** to make your repo. Clone your repo. Then change these items:
 
 1. In `package.json`, change `name`, `description`, and `repository.url`. `repository.url` must be the URL of your GitHub repo, or npm refuses the release.
 2. In `src/tui.tsx`, change `example.prompts-plugin`, the id of your Plugin.
@@ -49,11 +49,13 @@ Commit the file `bun.lock` that this command writes.
 
 ## 3. Run with hot reload
 
-Start opencode in the folder of your repo, and send a prompt:
+Start opencode in the folder of your repo:
 
 ```sh
 opencode
 ```
+
+Then send a prompt.
 
 `.opencode/plugins/prompts/tui.tsx` loads the source. When you save a file in `src/`, opencode shows the change with no build and no restart.
 
@@ -72,7 +74,7 @@ bun run check
 
 This command examines the types, runs the unit tests, and writes `dist/tui.js`. CI runs the same command on each push and each pull request. To only build, run `bun run build`.
 
-The unit tests examine only the data. The shared parts do not draw outside the Sidebar, so look at the drawing in opencode.
+The unit tests examine only the data. Examine the drawing in opencode. The author guide tells where the [shared parts](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#shared-parts) work.
 
 ## 5. Test the tarball
 
@@ -99,16 +101,16 @@ Also do this test with each new version of opencode. The build uses module ids t
 
 npm accepts a trusted publisher only for a package that exists. Thus you publish the first version by hand:
 
-1. In `package.json`, set `version` to your first version, for example `0.1.0`. Commit and push the change. Do not push a tag for this version.
+1. In `package.json`, set `version` to your first version, for example `0.1.0`. Commit the change. Push the commit. Do not push a tag for this version.
 2. Log in to npm:
 
    ```sh
    npm login
    ```
 
-3. Publish.
+CAUTION: Examine the name and the version before you run the next command. npm does not let you publish the same version again.
 
-   CAUTION: Examine the name and the version before you run the next command. npm does not let you publish the same version again.
+3. Publish:
 
    ```sh
    bun run check && npm publish
@@ -126,11 +128,18 @@ Then make a release in the next 2 days. Without a release in this time, the trus
 
 ## 8. Release
 
-Commit your changes. Then run these 2 commands:
+Commit your changes. Then make the new version:
 
 ```sh
 npm version minor
+```
+
+This command changes the version in `package.json`, and makes a commit and a tag, for example `v0.2.0`.
+
+CAUTION: Examine the version before you run the next command. The command starts `npm publish`, and npm does not let you publish the same version again.
+
+```sh
 git push --follow-tags
 ```
 
-`npm version` changes the version in `package.json`, and makes a commit and a tag, for example `v0.2.0`. The push of the tag starts the `release` workflow. The workflow runs `bun run check` and then `npm publish`.
+The push of the tag starts the `release` workflow. The workflow runs `bun run check` and then `npm publish`.
