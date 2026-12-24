@@ -10,13 +10,13 @@ This template is an npm package for opencode 2. It adds one External Sidebar plu
   rename the module
 ```
 
-This README gives the steps from the template to a release. The [author guide](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md) gives the rules.
+This README gives the steps from the template to a release. The [author guide](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md) gives the rules.
 
 You need these items:
 
 - bun
 - npm 11.15 or newer, for the publish
-- opencode with opencode-status-sidebar. The author guide gives the [requirements](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#requirements).
+- opencode with opencode-status-sidebar. The author guide gives the [requirements](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#requirements).
 
 ## Files
 
@@ -34,10 +34,10 @@ On GitHub, select **Use this template** to make your repo. Clone your repo. Then
 
 1. In `package.json`, change `name`, `description`, and `repository.url`. `repository.url` must be the URL of your GitHub repo, or npm refuses the release.
 2. In `src/tui.tsx`, change `example.prompts-plugin`, the id of your Plugin.
-3. In `src/tui.tsx`, change `example.prompts`, the id of your External Sidebar plugin, and `title`. Obey the [rules for ids](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#ids).
+3. In `src/tui.tsx`, change `example.prompts`, the id of your External Sidebar plugin, and `title`. Obey the [rules for ids](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#ids).
 4. Rename the folder `.opencode/plugins/prompts`.
 5. In `LICENSE`, change the name.
-6. Replace this README with a README for your users. State the versions of opencode and opencode-status-sidebar that they need. The author guide gives the [minimum version of opencode](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#requirements) and the [contract versions](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#contract-versions).
+6. Replace this README with a README for your users. State the versions of opencode and opencode-status-sidebar that they need. The author guide gives the [minimum version of opencode](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#requirements) and the [contract versions](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#contract-versions).
 
 ## 2. Install
 
@@ -45,7 +45,7 @@ On GitHub, select **Use this template** to make your repo. Clone your repo. Then
 bun install
 ```
 
-Commit the file `bun.lock` that this command writes.
+When this command changes `bun.lock`, commit the file.
 
 ## 3. Run with hot reload
 
@@ -61,10 +61,10 @@ Then send a prompt.
 
 The author guide has the reference for your code:
 
-- [Contract](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#contract)
-- [Settings](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#settings)
-- [Shared parts](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#shared-parts)
-- [Rules of the look](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#rules-of-the-look)
+- [Contract](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#contract)
+- [Settings](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#settings)
+- [Shared parts](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#shared-parts)
+- [Rules of the look](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#rules-of-the-look)
 
 ## 4. Build
 
@@ -74,7 +74,7 @@ bun run check
 
 This command examines the types, runs the unit tests, and writes `dist/tui.js`. CI runs the same command on each push and each pull request. To only build, run `bun run build`.
 
-The unit tests examine only the data. Examine the drawing in opencode. The author guide tells where the [shared parts](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/external-sidebar-plugins.md#shared-parts) work.
+The unit tests examine only the data. Examine the drawing in opencode. The author guide tells where the [shared parts](https://github.com/a1exk-dev/opencode-status-sidebar/blob/main/docs/authors/external-sidebar-plugins.md#shared-parts) work.
 
 ## 5. Test the tarball
 
